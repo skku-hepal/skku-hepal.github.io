@@ -9,7 +9,7 @@ Plain HTML/CSS/JS, no build step. Edit the files and push to `main`.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site (hero, about, dates, program, participants, venue, registration, organizers) |
+| `index.html` | The whole site (hero, about, program, participants, venue, registration, organizers) |
 | `assets/css/style.css` | Styles |
 | `assets/js/config.js` | **The only file you normally need to edit**: participant sheet settings |
 | `assets/js/participants.js` | Fetches the participant CSV and renders the searchable table |
