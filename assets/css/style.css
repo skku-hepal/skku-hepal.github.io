@@ -128,6 +128,9 @@ table.program tr.session td { font-weight: 600; }
 table.program tr.session td.time { color: var(--accent); }
 table.program tr.break td { color: var(--text-muted); font-style: italic; }
 table.program .tbd { color: var(--text-muted); }
+table.program .inst { color: var(--text-muted); }
+table.program tr.session-head td { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9rem; letter-spacing: .02em; }
+#program .notice { margin: 0 0 22px; }
 
 /* ---------- Participants ---------- */
 .participants-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
