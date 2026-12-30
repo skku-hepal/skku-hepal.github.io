@@ -126,6 +126,8 @@ table.program tr:first-child td { border-top: 0; }
 table.program td.time { width: 110px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 500; }
 table.program tr.session td { font-weight: 600; }
 table.program tr.session td.time { color: var(--accent); }
+table.program tr.break td { color: var(--text-muted); font-style: italic; }
+table.program .tbd { color: var(--text-muted); }
 
 /* ---------- Participants ---------- */
 .participants-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
