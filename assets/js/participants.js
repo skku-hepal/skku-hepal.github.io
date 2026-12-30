@@ -64,6 +64,15 @@
     return -1;
   };
 
+  // Sort key for a person's name: family name first, then the rest.
+  // "Given Family" -> family is the last word; "Family, Given" -> the part before the comma.
+  const familyKey = name => {
+    const n = norm(name);
+    if (n.includes(",")) return n.replace(/\s*,\s*/, " ");
+    const parts = n.split(/\s+/);
+    return parts.length > 1 ? parts[parts.length - 1] + " " + parts.slice(0, -1).join(" ") : n;
+  };
+
   const FLAGS = {
     korea: "🇰🇷", "south korea": "🇰🇷", "republic of korea": "🇰🇷", kr: "🇰🇷", "한국": "🇰🇷", "대한민국": "🇰🇷",
     japan: "🇯🇵", jp: "🇯🇵", "日本": "🇯🇵", "일본": "🇯🇵",
@@ -89,8 +98,9 @@
   function render() {
     const q = norm(query);
     let rows = records.filter(r => !q || r.some(v => norm(v).includes(q)));
+    const key = columns[sortIdx] && columns[sortIdx].key === "name" ? familyKey : norm;
     rows.sort((a, b) => {
-      const x = norm(a[sortIdx]), y = norm(b[sortIdx]);
+      const x = key(a[sortIdx]), y = key(b[sortIdx]);
       return x < y ? -sortDir : x > y ? sortDir : 0;
     });
 
